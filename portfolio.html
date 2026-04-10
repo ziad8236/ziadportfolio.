@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziad Sayed — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#f0b90b;
+  --cyan:#00d4ff;
+  --dark:#07080f;
+  --card:#0d0f1e;
+  --border:rgba(240,185,11,0.12);
+  --text:rgba(255,255,255,0.85);
+  --muted:rgba(255,255,255,0.35);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Mono',monospace;background:var(--dark);color:var(--text);overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cur{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .08s}
+.cur-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(240,185,11,0.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .18s ease,width .2s,height .2s}
+.cur.hover{transform:translate(-50%,-50%) scale(2.5);background:transparent;border:1px solid var(--gold)}
+
+/* BG GRID */
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(240,185,11,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(240,185,11,0.03) 1px,transparent 1px);background-size:60px 60px;z-index:0;pointer-events:none}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(7,8,15,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.nav-links{display:flex;gap:40px}
+.nav-links a{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:.2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 60px;position:relative;z-index:1}
+.hero-content{max-width:900px}
+.hero-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-name{font-family:'Syne',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:800;line-height:1;letter-spacing:-2px;margin-bottom:16px;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-name span{color:var(--gold)}
+.hero-title{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:40px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-desc{font-size:15px;line-height:1.9;color:rgba(255,255,255,0.5);max-width:520px;margin-bottom:48px;opacity:0;animation:fadeUp .8s .8s forwards;font-family:'DM Mono',monospace;font-weight:300}
+.hero-btns{display:flex;gap:16px;opacity:0;animation:fadeUp .8s 1s forwards}
+.btn-primary{padding:14px 36px;background:var(--gold);color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:4px;cursor:pointer;text-decoration:none;transition:.25s;display:inline-block}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(240,185,11,0.3)}
+.btn-outline{padding:14px 36px;background:transparent;color:var(--text);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.15);border-radius:4px;cursor:pointer;text-decoration:none;transition:.25s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/* HERO STATS */
+.hero-stats{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:32px;opacity:0;animation:fadeLeft .8s 1.2s forwards}
+.stat{text-align:right}
+.stat-num{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--gold);line-height:1}
+.stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* SECTIONS */
+section{padding:100px 60px;position:relative;z-index:1}
+.section-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-1px;margin-bottom:60px}
+.section-title span{color:var(--gold)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;transition:.3s;position:relative;overflow:hidden}
+.skill-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(240,185,11,0.05),transparent);opacity:0;transition:.3s}
+.skill-card:hover{border-color:rgba(240,185,11,0.35);transform:translateY(-4px)}
+.skill-card:hover::before{opacity:1}
+.skill-icon{font-size:24px;margin-bottom:12px}
+.skill-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px}
+.skill-level{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.skill-bar{height:2px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:12px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:2px;transition:width 1.5s ease}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.4s;position:relative}
+.project-card:hover{border-color:rgba(240,185,11,0.35);transform:translateY(-6px)}
+.project-thumb{width:100%;height:200px;background:linear-gradient(135deg,#0d0f1e,#141628);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(240,185,11,0.15);letter-spacing:4px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.project-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(240,185,11,0.05),rgba(0,212,255,0.03))}
+.project-body{padding:24px}
+.project-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{padding:3px 10px;background:rgba(240,185,11,0.08);border:1px solid rgba(240,185,11,0.2);border-radius:20px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.project-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px}
+.project-desc{font-size:12px;line-height:1.8;color:var(--muted);margin-bottom:20px}
+.project-links{display:flex;gap:12px}
+.project-link{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);text-decoration:none;transition:.2s;display:flex;align-items:center;gap:6px}
+.project-link:hover{color:var(--gold)}
+.project-link svg{width:12px;height:12px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-text p{font-size:14px;line-height:2;color:rgba(255,255,255,0.5);margin-bottom:20px;font-weight:300}
+.about-text p strong{color:var(--text);font-weight:500}
+.about-highlight{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:20px 24px;margin-top:32px;font-size:13px;line-height:1.8;color:rgba(255,255,255,0.6)}
+.about-visual{display:flex;flex-direction:column;gap:16px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.info-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.info-value{font-size:13px;color:var(--text)}
+.info-value.gold{color:var(--gold)}
+
+/* CONTACT */
+.contact-wrap{max-width:600px;margin:0 auto;text-align:center}
+.contact-desc{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:48px;font-weight:300}
+.contact-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.contact-link{display:flex;align-items:center;gap:10px;padding:14px 28px;background:var(--card);border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.contact-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.contact-link svg{width:16px;height:16px;fill:currentColor}
+
+/* FOOTER */
+footer{padding:40px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.footer-text{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.footer-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeLeft{from{opacity:0;transform:translate(30px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:0 60px}
+
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{display:none}
+  .hero{padding:0 24px;padding-top:80px}
+  .hero-stats{display:none}
+  section{padding:60px 24px}
+  .about-grid{grid-template-columns:1fr}
+  footer{padding:24px;flex-direction:column;gap:16px}
+  .divider{margin:0 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav>
+  <div class="nav-logo">ZS</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">⚡ Available for freelance work</div>
+    <h1 class="hero-name">Ziad<br><span>Sayed</span></h1>
+    <div class="hero-title">Full Stack Developer & Web Architect</div>
+    <p class="hero-desc">I build fast, scalable, and beautiful web applications — from backend APIs to pixel-perfect frontends. Specialized in Node.js ecosystems and real-world deployment.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Lines of Code</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag">What I work with</div>
+  <h2 class="section-title reveal">My <span>Skills</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Node.js</div>
+      <div class="skill-level">Backend</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="90%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🚀</div>
+      <div class="skill-name">Express.js</div>
+      <div class="skill-level">Framework</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="88%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">PostgreSQL</div>
+      <div class="skill-level">Database</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="80%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML / CSS</div>
+      <div class="skill-level">Frontend</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="92%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-level">Language</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="85%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloudinary</div>
+      <div class="skill-level">Cloud Storage</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="78%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛢️</div>
+      <div class="skill-name">Supabase</div>
+      <div class="skill-level">Database Cloud</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="75%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🚂</div>
+      <div class="skill-name">Railway / GitHub</div>
+      <div class="skill-level">Deployment</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:0%" data-width="82%"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">What I've built</div>
+  <h2 class="section-title reveal">Featured <span>Projects</span></h2>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-thumb">VEXO</div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Cloudinary</span>
+          <span class="tag">Railway</span>
+        </div>
+        <div class="project-name">Vexo Gaming Platform</div>
+        <p class="project-desc">A full-stack gaming clip sharing platform — users can register, upload video clips, like, comment, and view profiles. Comes with a complete admin panel to manage users and content.</p>
+        <div class="project-links">
+          <a href="#" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="#" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M14 3v2H7v14h10v-2h2v3a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1h7.414L14 3zm4 8l-5 5-1.414-1.414L14.172 13H8v-2h6.172l-2.586-2.586L13 7l5 5z"/></svg>
+            Live Demo
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-thumb" style="font-size:36px;color:rgba(0,212,255,0.15)">PORTFOLIO</div>
+      <div class="project-body">
+        <div class="project-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <div class="project-name">Personal Portfolio</div>
+        <p class="project-desc">A sleek dark-themed developer portfolio with smooth animations, custom cursor, and responsive design — built entirely with vanilla HTML, CSS, and JavaScript.</p>
+        <div class="project-links">
+          <a href="#" class="project-link">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="border-style:dashed;opacity:.5;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:300px;cursor:pointer" onclick="alert('More projects coming soon!')">
+      <div style="font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:rgba(240,185,11,0.2);margin-bottom:12px">+</div>
+      <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)">More Coming Soon</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">Who I am</div>
+  <h2 class="section-title reveal">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Hey, I'm <strong>Ziad Sayed</strong> — a self-taught full stack developer who loves turning ideas into real, working products that people can actually use.</p>
+      <p>I specialize in building <strong>complete web applications</strong> from scratch — backend APIs, databases, file storage, and deployment. I care about writing clean code and creating great user experiences.</p>
+      <p>I built <strong>Vexo</strong>, a full gaming clip sharing platform with user auth, video uploads, admin controls, and cloud deployment — entirely on my own.</p>
+      <div class="about-highlight">
+        "I don't just write code — I build products that work in the real world, at scale, with real users."
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="info-row">
+        <span class="info-label">Name</span>
+        <span class="info-value">Ziad Sayed</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Role</span>
+        <span class="info-value gold">Full Stack Developer</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Speciality</span>
+        <span class="info-value">Node.js & Web Apps</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Available</span>
+        <span class="info-value gold">Freelance ✓</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Languages</span>
+        <span class="info-value">Arabic, English</span>
+      </div>
+      <div class="info-row" style="border:none">
+        <span class="info-label">Status</span>
+        <span class="info-value" style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 2s infinite"></span> Open to work</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-tag" style="text-align:center">Let's work together</div>
+    <h2 class="section-title reveal" style="text-align:center">Get In <span>Touch</span></h2>
+    <p class="contact-desc reveal">Got a project in mind? Need a website built from scratch? Want to buy one of my projects? I'm available for freelance work — let's talk.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:ziad@email.com" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Email Me
+      </a>
+      <a href="https://github.com/ziad8236" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://fiverr.com" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M16.25 16.25v-10h-10v2.5h5.3L6 14.3l1.75 1.75 5.55-5.55v5.75h3zM21 2H3a1 1 0 00-1 1v18a1 1 0 001 1h18a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>
+        Fiverr
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2026 Ziad Sayed — All rights reserved</div>
+  <div class="footer-dot"></div>
+  <div class="footer-text">Built with passion</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.project-card,.skill-card,.contact-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('hover'));
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      const fill=e.target.querySelector('.skill-fill');
+      if(fill) setTimeout(()=>fill.style.width=fill.dataset.width,200);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+window.addEventListener('scroll',()=>{
+  document.querySelector('nav').style.background=window.scrollY>50?'rgba(7,8,15,0.95)':'rgba(7,8,15,0.7)';
+});
+</script>
+</body>
+</html>
